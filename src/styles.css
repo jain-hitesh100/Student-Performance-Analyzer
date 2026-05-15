@@ -1,0 +1,328 @@
+/* ─── Reset ────────────────────────────────────────────────────────────────── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ─── App Shell ─────────────────────────────────────────────────────────────── */
+.app {
+  min-height: 100vh;
+  background: #0d1117;
+  color: #e6edf3;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+/* ─── Navigation ────────────────────────────────────────────────────────────── */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #161b22;
+  border-bottom: 1px solid #30363d;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  height: 58px;
+  gap: 4px;
+}
+
+.logo {
+  font-size: 18px;
+  font-weight: 700;
+  color: #58d9f9;
+  margin-right: 20px;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+}
+
+.nav-btn {
+  padding: 7px 15px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.18s;
+  white-space: nowrap;
+  background: transparent;
+  color: #8b949e;
+}
+.nav-btn:hover  { background: #21262d; color: #e6edf3; }
+.nav-btn.active { background: #21262d; color: #58d9f9; font-weight: 600; }
+
+/* ─── Page Layout ───────────────────────────────────────────────────────────── */
+.content {
+  padding: 28px 24px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.page-title {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  letter-spacing: -0.5px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.page-header .page-title { margin-bottom: 0; }
+
+/* ─── Cards ─────────────────────────────────────────────────────────────────── */
+.card {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 16px;
+}
+.card-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #e6edf3;
+}
+
+/* ─── Stat Grid ─────────────────────────────────────────────────────────────── */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.stat-card {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 14px;
+  padding: 20px;
+}
+.stat-num   { font-size: 34px; font-weight: 700; line-height: 1; margin-bottom: 6px; }
+.stat-label { font-size: 13px; color: #8b949e; }
+
+/* ─── Two Column Layout ─────────────────────────────────────────────────────── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* ─── Row (list item inside a card) ────────────────────────────────────────── */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #21262d;
+}
+.row:last-child { border-bottom: none; }
+
+/* ─── Badge / Pill ──────────────────────────────────────────────────────────── */
+.badge {
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.subject-tag {
+  background: #1f6feb22;
+  color: #58a6ff;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+/* ─── Form Elements ─────────────────────────────────────────────────────────── */
+.inp {
+  background: #21262d;
+  border: 1px solid #30363d;
+  border-radius: 9px;
+  color: #e6edf3;
+  padding: 10px 14px;
+  font-size: 14px;
+  width: 100%;
+  outline: none;
+  transition: border 0.15s;
+}
+.inp:focus       { border-color: #58d9f9; }
+.inp::placeholder { color: #8b949e; }
+
+.form-grid { display: grid; gap: 12px; margin-bottom: 14px; }
+.form-grid-2 { grid-template-columns: 1fr 1fr; }
+.form-grid-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.form-row    { display: flex; gap: 8px; }
+
+/* ─── Buttons ───────────────────────────────────────────────────────────────── */
+.btn {
+  border: none;
+  border-radius: 9px;
+  padding: 10px 20px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+  transition: opacity 0.15s, transform 0.1s;
+  white-space: nowrap;
+}
+.btn:hover    { opacity: 0.88; }
+.btn:active   { transform: scale(0.97); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-cyan   { background: #58d9f9; color: #0d1117; }
+.btn-green  { background: #3fb950; color: #0d1117; }
+.btn-amber  { background: #f0a23e; color: #0d1117; }
+.btn-purple { background: #bc8cff; color: #0d1117; }
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid #30363d;
+  border-radius: 9px;
+  color: #8b949e;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.15s;
+}
+.btn-ghost:hover         { border-color: #8b949e; color: #e6edf3; }
+.btn-ghost:disabled      { opacity: 0.5; cursor: not-allowed; }
+.btn-ghost.btn-danger    { border-color: #f8514433; color: #f85149; }
+.btn-ghost.btn-danger:hover { background: #f8514420; }
+
+/* ─── Progress Bar ──────────────────────────────────────────────────────────── */
+.progress-bar-bg {
+  background: #21262d;
+  border-radius: 4px;
+  height: 6px;
+  width: 80px;
+  flex-shrink: 0;
+}
+.progress-bar { height: 6px; border-radius: 4px; }
+
+/* ─── Chat / Tutor ──────────────────────────────────────────────────────────── */
+.chat-wrap { display: flex; flex-direction: column; height: 560px; }
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 8px;
+}
+.chat-messages::-webkit-scrollbar       { width: 4px; }
+.chat-messages::-webkit-scrollbar-thumb { background: #30363d; border-radius: 4px; }
+
+.bubble {
+  padding: 12px 16px;
+  border-radius: 14px;
+  max-width: 78%;
+  font-size: 14px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+.bubble-user      { background: #1f6feb; color: white;   align-self: flex-end;  border-bottom-right-radius: 4px; }
+.bubble-assistant { background: #21262d; color: #e6edf3; align-self: flex-start; border-bottom-left-radius: 4px; }
+
+.chat-input-row {
+  display: flex;
+  gap: 8px;
+  border-top: 1px solid #30363d;
+  padding-top: 14px;
+  margin-top: 12px;
+}
+
+.quick-prompts { display: flex; gap: 7px; flex-wrap: wrap; margin: 10px 0 4px; }
+.qp {
+  background: transparent;
+  border: 1px solid #30363d;
+  border-radius: 20px;
+  color: #8b949e;
+  padding: 4px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.qp:hover { border-color: #58d9f9; color: #58d9f9; }
+
+/* ─── Flashcards ────────────────────────────────────────────────────────────── */
+.flash-card {
+  background: #161b22;
+  border: 2px solid #30363d;
+  border-radius: 16px;
+  min-height: 220px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  transition: all 0.3s;
+  padding: 32px 40px;
+}
+.flash-card:hover  { border-color: #58d9f9; }
+.flash-card.flipped { background: #0d2017; border-color: #3fb950; }
+
+.flash-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.flash-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.flash-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 8px;
+}
+.flash-list-item {
+  background: #21262d;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-size: 13px;
+}
+.flash-list-item:hover  { border-color: #58d9f9; }
+.flash-list-item.active { border-color: #58d9f9; background: #0a2030; }
+
+/* ─── Grade Table ───────────────────────────────────────────────────────────── */
+.grade-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.grade-table th {
+  text-align: left;
+  padding: 10px 0;
+  color: #8b949e;
+  font-weight: 500;
+  font-size: 13px;
+  border-bottom: 1px solid #30363d;
+}
+.grade-table td { padding: 13px 0; border-bottom: 1px solid #21262d; }
+.grade-table tr:last-child td { border-bottom: none; }
+
+/* ─── Empty State ───────────────────────────────────────────────────────────── */
+.empty-state { text-align: center; padding: 60px 20px; color: #8b949e; }
+.empty-icon  { font-size: 48px; margin-bottom: 14px; }
+.empty-text  { font-size: 16px; }
+
+/* ─── Responsive ────────────────────────────────────────────────────────────── */
+@media (max-width: 800px) {
+  .stat-grid   { grid-template-columns: repeat(2, 1fr); }
+  .two-col     { grid-template-columns: 1fr; }
+  .flash-list  { grid-template-columns: 1fr; }
+  .form-grid-4 { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 500px) {
+  .nav { padding: 0 12px; gap: 2px; }
+  .nav-btn { padding: 6px 10px; font-size: 12px; }
+  .content { padding: 16px 12px; }
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+}
